@@ -65,7 +65,7 @@ a {
   gap: 0 6px;
   align-items: center;
   min-height: 44px;
-  margin-top: 16px;
+  margin-bottom: 20px;
   padding: 8px 32px 8px 14px;
   position: relative;
   border: 1px solid var(--rule);
@@ -95,10 +95,6 @@ a {
   border-top: 2px solid currentColor;
   border-right: 2px solid currentColor;
   transform: translateY(-50%) rotate(45deg);
-}
-
-.footer-updates .updates-link {
-  margin: 0 0 20px;
 }
 
 /* On a phone the line would wrap at the dot, so the label and the date stack instead. */

@@ -22,7 +22,7 @@ Use pnpm 12 through Corepack (`corepack enable`, or prefix commands with `corepa
 - `scripts/credits.json`: author and lyricist of every song. The `people` keys in `src/todotango.json` are these displayed names, so a change here must be made there too.
 - `scripts/prerender.mjs`: writes every page into `dist/`.
 - `src/seo.ts`: titles, descriptions, structured data and sitemap. `src/Head.tsx`: head tags. `src/entry-server.tsx`: the list of pages.
-- `src/releases.ts`: release notes in Spanish and the date of the last update. They only list what is already on the site, never pending work. `src/Changelog.tsx`: the `/novedades/` page and the button that links to it from the index and the footer.
+- `src/releases.ts`: release notes in Spanish and the date of the last update. They only list what is already on the site, never pending work. `src/Changelog.tsx`: the `/novedades/` page and the button that links to it from the footer.
 - `src/todotango.json`: links to Todo Tango. A song is only linked if the work's page there names one of its credited authors, because many titles are shared by different works.
 - `src/lyrics.ts`: reads a prerendered page's lyrics from its structured data. Only the dev server, which renders from scratch, fetches them from `src/lyrics/`, where the build writes a JSON file per song that is never deployed.
 - `src/keys.ts`: key names and semitone maths. `src/route.ts`: hash URLs. `src/rememberedKeys.ts`: localStorage.

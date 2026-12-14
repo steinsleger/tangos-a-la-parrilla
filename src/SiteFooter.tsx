@@ -30,7 +30,7 @@ export function SiteFooter() {
             </li>
           ))}
         </ul>
-        <p className="footer-updates">
+        <p>
           <UpdatesLink />
         </p>
         <p>

@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+### Changed
+
+- The "Novedades" button is no longer shown at the top of the index, where an old update date stood out. It stays in the footer.
+
 ## [1.2.0] - 2026-11-17
 
 ### Added
