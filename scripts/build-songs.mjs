@@ -5,6 +5,7 @@ import { chordHarmony } from './chords.mjs'
 import credits from './credits.json' with { type: 'json' }
 import { lyricsInScore, stanzas } from './lyrics.mjs'
 import { fixSpelling } from './spelling.mjs'
+import { keepLowerStaff } from './staves.mjs'
 import { collapseWhitespace, decodeEntities } from './xml.mjs'
 
 const SOURCE_DIR = 'scores'
@@ -55,6 +56,10 @@ const SOURCES_IN_RELATIVE_MINOR = new Set([
   'Un patio cancionero.xml',
 ])
 
+// In part A it adds an upper staff with the melody Gardel sang. OSMD can't hide it for the rest of the song,
+// and draws it without lines, so only the lower one stays.
+const TWO_STAFF_SOURCE = 'La cumparsita cancionero.xml'
+
 // A direction, plus the next one when it only holds degrees, because Sibelius may split "A7" and "13b".
 const DIRECTION =
   /<direction[ >].*?<\/direction>(?:\s*<direction[ >](?:(?!<\/direction>).)*<words[^>]*>(?:[#b]\d+|\d+[#b])<\/words>.*?<\/direction>)?/gs
@@ -96,6 +101,8 @@ const decode = (bytes) => (isUtf16(bytes) ? new TextDecoder('utf-16le') : new Te
 const fixMode = (xml, fileName) =>
   SOURCES_IN_RELATIVE_MINOR.has(fileName) ? xml.replace('<mode>major</mode>', '<mode>minor</mode>') : xml
 
+const fixStaves = (xml, fileName) => (fileName === TWO_STAFF_SOURCE ? keepLowerStaff(xml) : xml)
+
 function parseSong(xml, fileName) {
   const sourceTitle = readTag(xml, /<movement-title>(.*?)<\/movement-title>/s) || readTag(xml, /<work-title>(.*?)<\/work-title>/s)
   const title = WRONG_SOURCE_TITLES[fileName] ?? collapseWhitespace(sourceTitle)
@@ -129,7 +136,7 @@ for (const fileName of readdirSync(SOURCE_DIR).filter((name) => name.endsWith('.
   }
 
   const utf8 = source.replace("encoding='UTF-16'", "encoding='UTF-8'")
-  const xml = fixSpelling(repairTextDirections(fixMode(utf8, fileName), fileName))
+  const xml = fixSpelling(repairTextDirections(fixStaves(fixMode(utf8, fileName), fileName), fileName))
   const song = parseSong(xml, fileName)
 
   if (slugs.has(song.slug)) throw new Error(`Duplicate slug "${song.slug}" from ${fileName}`)

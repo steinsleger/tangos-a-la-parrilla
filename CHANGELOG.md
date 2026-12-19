@@ -4,9 +4,17 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+### Added
+
+- A note below the score of `La cumparsita` that explains its asterisks, which mark the notes that follow Carlos Gardel's 1927 version, and links to Cancionero del Tango for the different melody he sang in part A.
+
 ### Changed
 
 - The "Novedades" button is no longer shown at the top of the index, where an old update date stood out. It stays in the footer.
+
+### Fixed
+
+- `La cumparsita` showed a second staff without lines above the score. Only the staff with the instrumental theme and the chords remains.
 
 ## [1.2.0] - 2026-11-17
 

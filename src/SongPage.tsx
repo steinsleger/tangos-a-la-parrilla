@@ -6,7 +6,7 @@ import { chosenKey, keyOptions, originalKey } from './keys.ts'
 import type { Lyrics } from './lyrics.ts'
 import { rememberedKey, rememberKey } from './rememberedKeys.ts'
 import { anchorFromUrl, keyFromUrl, songUrl } from './route.ts'
-import { SITE_NAME, songTitle } from './seo.ts'
+import { SCORES_SOURCE, SITE_NAME, songTitle } from './seo.ts'
 import { SheetMusic } from './SheetMusic.tsx'
 import type { Song } from './songs.ts'
 import { personOnTodoTango, songOnTodoTango } from './todotango.ts'
@@ -44,6 +44,19 @@ function SongCredits({ song }: { song: Song }) {
           Ver en Todo Tango
         </a>
       )}
+    </p>
+  )
+}
+
+function GardelNote() {
+  return (
+    <p className="score-note">
+      * Notas según la versión de Carlos Gardel de 1927. En la parte A, la melodía que cantaba Gardel es distinta de la que se
+      muestra aquí: puede consultarla en el{' '}
+      <a href={SCORES_SOURCE.url} target="_blank" rel="noreferrer">
+        {SCORES_SOURCE.name}
+      </a>
+      , de {SCORES_SOURCE.author}.
     </p>
   )
 }
@@ -124,6 +137,7 @@ export function SongPage({ song, lyrics }: SongPageProps) {
         </div>
       </header>
       <SheetMusic slug={song.slug} semitones={selected.semitones} />
+      {song.slug === 'la-cumparsita-si-supieras' && <GardelNote />}
       {lyrics && <SongLyrics lyrics={lyrics} />}
     </main>
   )

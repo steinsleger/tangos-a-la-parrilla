@@ -295,6 +295,12 @@ a {
   background: #fff;
 }
 
+.score-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
 .lyrics {
   margin-top: 40px;
   scroll-margin-top: 16px;
@@ -522,6 +528,11 @@ a {
 
   .sheet > div {
     break-inside: avoid;
+  }
+
+  .score-note {
+    margin-top: 4px;
+    font-size: 0.75rem;
   }
 
   .lyrics {

@@ -17,6 +17,7 @@ Use pnpm 12 through Corepack (`corepack enable`, or prefix commands with `corepa
 - `scripts/build-songs.mjs`: reads both encodings, extracts metadata, repairs the data and writes `public/sitemap.xml`, which is committed so it stays visible in the repository. `SOURCES_IN_RELATIVE_MINOR` fixes sources that declare a major key while being in the relative minor.
 - `scripts/chords.mjs`: turns chord symbols typed as text into `<harmony>`, including Opus Chords glyphs (`©` sharp, `¨` flat, `º` diminished, `Ø` half-diminished, `^` major seventh) and accidentals written after the degree (`9b`). `TEXT_DIRECTION_FIXES` in the build covers texts it can't read.
 - `scripts/spelling.mjs`: spelling fixes. A word that is only wrong in context goes in with its phrase.
+- `scripts/staves.mjs`: leaves one staff in La cumparsita, the only source with two. `GardelNote` in `src/SongPage.tsx` tells where to find the melody of the other.
 - `lyrics/`: lyrics of the songs whose XML has none, transcribed from the PDF of Cancionero del Tango. One file per slug, one verse per line, stanzas separated by a blank line. Unlike `scores/`, these files are corrected in place.
 - `scripts/lyrics.mjs`: finds the lyrics among a score's page texts and splits them into stanzas. Lyrics are the page texts with more than one line that aren't right-aligned, where Sibelius puts the credits.
 - `scripts/credits.json`: author and lyricist of every song. The `people` keys in `src/todotango.json` are these displayed names, so a change here must be made there too.
@@ -44,7 +45,7 @@ Use pnpm 12 through Corepack (`corepack enable`, or prefix commands with `corepa
 - The first client render must match the prerendered HTML, so read the URL and localStorage in effects, never during render.
 - A URL with `?tono=` is canonicalized to the song's clean URL. Do not create pages per key.
 - Every page needs its own title and meta description. All visible text is in Spanish; English only appears in the structured data. Descriptions stay in metadata: never show them on the page, and never hide text from users to show it to search engines.
-- PDF export is `window.print()`. `SheetMusic` paginates on `beforeprint` so no staff is split, and restores on `afterprint`. The PDF shows the title, the credits, the score and, on a new page, the lyrics: no site header and no key label.
+- PDF export is `window.print()`. `SheetMusic` paginates on `beforeprint` so no staff is split, and restores on `afterprint`. The PDF shows the title, the credits, the score with its note, if it has one, and, on a new page, the lyrics: no site header and no key label.
 - Every export keeps the selected key. XML in the original key is the file as it is; in any other key it is rewritten with the same `IntervalTransposeCalculator`, so its spelling matches the page.
 - The interface is in formal Spanish: address the user as `usted`, never as `vos` or `tú`.
 - In documents, do not break lines in the middle of a sentence.
