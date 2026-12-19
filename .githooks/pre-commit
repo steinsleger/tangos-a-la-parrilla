@@ -1,0 +1,7 @@
+#!/bin/sh
+
+if command -v codegraph >/dev/null && [ -f .codegraph/codegraph.db ]; then
+  codegraph sync --quiet || echo "codegraph sync failed, the index may be stale" >&2
+fi
+
+pnpm test

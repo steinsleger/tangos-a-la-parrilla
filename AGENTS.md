@@ -10,6 +10,13 @@ Use pnpm 12 through Corepack (`corepack enable`, or prefix commands with `corepa
 - `pnpm build`: type-check, build and prerender
 - `pnpm dev`: development server
 - `pnpm songs`: regenerate `public/songs/`, `src/songs.json` and `src/lyrics/`
+- `git config core.hooksPath .githooks`: enable the pre-commit hook, once per clone
+
+## CodeGraph
+
+CodeGraph indexes the code in `src/` and `scripts/`. Use its MCP server, or `codegraph explore "<question>"` in a terminal, for structural questions: where a symbol is defined, what calls it or what a change affects. Use text search for scores, lyrics and literal strings.
+
+The index lives in `.codegraph/`, is local to each machine and is never committed. If it doesn't exist, run `codegraph init`. The MCP server keeps it up to date while an agent is open, and the pre-commit hook covers edits made without one. CodeGraph is optional: nothing in the build, the tests or CI depends on it.
 
 ## Map
 
@@ -29,6 +36,8 @@ Use pnpm 12 through Corepack (`corepack enable`, or prefix commands with `corepa
 - `src/keys.ts`: key names and semitone maths. `src/route.ts`: hash URLs. `src/rememberedKeys.ts`: localStorage.
 - `src/SheetMusic.tsx`: OSMD wrapper. `src/KeySelect.tsx`: ARIA listbox. `src/ExportMenu.tsx`: ARIA menu for PDF and XML. `src/useDropdown.ts`: opening, closing and keyboard logic shared by both. `src/SiteFooter.tsx`: feedback links and credits.
 - `src/musicXml.ts`: score URLs and the XML export, transposed in the browser to the selected key.
+- `.githooks/pre-commit`: syncs the CodeGraph index, if there is one, and runs the tests. Only a failing test blocks the commit.
+- `codegraph.json`: keeps `scores/` out of the CodeGraph index, which would otherwise be mostly MusicXML.
 
 ## Rules
 
