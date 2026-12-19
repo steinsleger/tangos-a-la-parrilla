@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-19
+
 ### Added
 
 - A note below the score of `La cumparsita` that explains its asterisks, which mark the notes that follow Carlos Gardel's 1927 version, and links to Cancionero del Tango for the different melody he sang in part A.
@@ -86,7 +88,8 @@ First public release, by Adrián Steinsleger, developed with Claude Opus 5.5. Th
 
 - `Afiches`, `Gricel` and `Siempre se vuelve a Buenos Aires` are missing because their files are binary Sibelius files.
 
-[Unreleased]: https://github.com/steinsleger/tangos-a-la-parrilla/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/steinsleger/tangos-a-la-parrilla/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/steinsleger/tangos-a-la-parrilla/releases/tag/v1.2.1
 [1.2.0]: https://github.com/steinsleger/tangos-a-la-parrilla/releases/tag/v1.2.0
 [1.1.0]: https://github.com/steinsleger/tangos-a-la-parrilla/releases/tag/v1.1.0
 [1.0.0]: https://github.com/steinsleger/tangos-a-la-parrilla/releases/tag/v1.0.0

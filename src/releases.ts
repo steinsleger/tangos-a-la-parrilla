@@ -10,6 +10,17 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.2.1',
+    date: '2026-12-19',
+    added: [
+      'Una nota al pie de la partitura de «La cumparsita», que explica sus asteriscos e indica dónde consultar la melodía que cantaba Carlos Gardel en 1927, distinta en la parte A.',
+    ],
+    changed: ['El botón «Novedades» ya no aparece al comienzo del índice: queda al pie de cada página.'],
+    fixed: [
+      '«La cumparsita» mostraba un segundo pentagrama, sin líneas. Ahora muestra solo el del tema instrumental, con sus acordes.',
+    ],
+  },
+  {
     version: '1.2.0',
     date: '2026-11-17',
     added: [
