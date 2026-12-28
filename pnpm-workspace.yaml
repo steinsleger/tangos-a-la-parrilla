@@ -4,6 +4,6 @@ minimumReleaseAge: 4320
 # Fails the install if a package loses its provenance or trusted-publisher status.
 trustPolicy: no-downgrade
 
-allowBuilds:
-  # Optional native OSMD dependency for server-side rendering. The browser never loads it.
-  gl: false
+# Optional native OSMD dependency for server-side rendering. The browser never loads it, and it brings in a vulnerable tar.
+ignoredOptionalDependencies:
+  - gl
