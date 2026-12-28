@@ -10,6 +10,14 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.2.2',
+    date: '2026-12-28',
+    changed: [
+      'El espacio vertical de las partituras cambia levemente. En seis temas, el último renglón de la primera página del PDF pasa a la segunda.',
+    ],
+    fixed: ['La casilla de repetición de «Un patio» mostraba solo «1». Ahora indica «1, 2, 3».'],
+  },
+  {
     version: '1.2.1',
     date: '2026-12-19',
     added: [

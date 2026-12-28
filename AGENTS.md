@@ -48,7 +48,7 @@ The index lives in `.codegraph/`, is local to each machine and is never committe
 - OSMD runs with `drawCredits: false` and no part names, because the page header shows the title and credits and the newer sources carry lyrics as page text.
 - Lyrics come from the score's page text, or else from `lyrics/<slug>.txt`. Correct lyrics that come from an XML in `scripts/spelling.mjs`, and a transcription in its own file. The build fails if a file in `lyrics/` matches no song or repeats lyrics its score already has, and it writes nothing until every source has been read.
 - Lyrics are prerendered under the score, and `main.tsx` reads them back from the page's JSON-LD before hydrating, so the first render matches without waiting for the network. Never put them in `songs.json`, which every page downloads.
-- In OSMD 2.2.1 `render()` does not apply a transposition. Set `Sheet.Transpose`, then call `updateGraphic()` and `render()`.
+- To transpose, set `Sheet.Transpose`, then call `updateGraphic()` and `render()`. OSMD 2.2.1 needed both calls. In 3.0.0 `render()` alone gives the same result.
 - Key names must match OSMD's spelling table, so `D#m`, not `Ebm`.
 - The key comes from `?tono=`, then the remembered key, then the original. Only a choice made in the selector is saved to localStorage, never a key that came from a link. Key changes and the jump to the lyrics replace the history entry, so Back returns to the index.
 - The first client render must match the prerendered HTML, so read the URL and localStorage in effects, never during render.

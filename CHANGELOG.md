@@ -4,6 +4,25 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-28
+
+### Added
+
+- Google Tag Manager tag on every page.
+
+### Changed
+
+- OpenSheetMusicDisplay 3.0.0 replaces 2.2.1. Notes, chords and measures per system stay the same in all 428 songs, but the vertical spacing changes slightly. In six PDF exports the last system of the first page moves to the second: `Esta noche me emborracho`, `Pobre flor (primera ilusión)`, `Shusheta`, `Un lado y otro`, `Yo no sé qué me han hecho tus ojos` and `Yo te bendigo`.
+
+### Fixed
+
+- The repeat ending of `Un patio` showed only "1" instead of "1, 2, 3".
+
+### Security
+
+- Vite 8.3.8 fixes GHSA-p4f5-76q4-ffq7, which affected the development server and not the published site.
+- `gl`, an optional OpenSheetMusicDisplay dependency that the site never loaded, is no longer installed. It brought in a vulnerable `tar`.
+
 ## [1.2.1] - 2026-12-19
 
 ### Added
@@ -88,7 +107,8 @@ First public release, by Adrián Steinsleger, developed with Claude Opus 5.5. Th
 
 - `Afiches`, `Gricel` and `Siempre se vuelve a Buenos Aires` are missing because their files are binary Sibelius files.
 
-[Unreleased]: https://github.com/steinsleger/tangos-a-la-parrilla/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/steinsleger/tangos-a-la-parrilla/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/steinsleger/tangos-a-la-parrilla/releases/tag/v1.2.2
 [1.2.1]: https://github.com/steinsleger/tangos-a-la-parrilla/releases/tag/v1.2.1
 [1.2.0]: https://github.com/steinsleger/tangos-a-la-parrilla/releases/tag/v1.2.0
 [1.1.0]: https://github.com/steinsleger/tangos-a-la-parrilla/releases/tag/v1.1.0
