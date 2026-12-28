@@ -1,6 +1,7 @@
 const KEY_PARAM = 'tono'
 
 export const CHANGELOG_PATH = '/novedades/'
+export const PRIVACY_PATH = '/privacidad/'
 
 export const songPath = (slug: string) => `/partituras/${slug}/`
 

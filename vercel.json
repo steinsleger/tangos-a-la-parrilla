@@ -5,6 +5,14 @@
   "buildCommand": "corepack pnpm build",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/consent-required.json",
+      "has": [{ "type": "header", "key": "x-vercel-ip-country", "value": "(?!(?:AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|AX|GF|GP|MQ|RE|YT|MF|IS|LI|NO|GB|CH|XX)$)[A-Z]{2}" }],
+      "destination": "/consent/not-required.json"
+    },
+    { "source": "/consent-required.json", "destination": "/consent/required.json" }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

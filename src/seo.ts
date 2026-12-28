@@ -1,7 +1,7 @@
 import { keyOptions, originalKey } from './keys.ts'
 import type { Lyrics } from './lyrics.ts'
 import { formatDate, lastUpdate } from './releases.ts'
-import { CHANGELOG_PATH, songPath } from './route.ts'
+import { CHANGELOG_PATH, PRIVACY_PATH, songPath } from './route.ts'
 import type { Song } from './songs.ts'
 
 export const SITE_NAME = 'Tangos a la parrilla'
@@ -16,6 +16,9 @@ export const SCORES_SOURCE = {
 const OG_IMAGE = `${SITE_URL}/og-image.png`
 const HOME_URL = `${SITE_URL}/`
 const CHANGELOG_URL = `${SITE_URL}${CHANGELOG_PATH}`
+const PRIVACY_URL = `${SITE_URL}${PRIVACY_PATH}`
+
+export const PRIVACY_UPDATED = '2026-12-28'
 
 const CREATOR = {
   '@type': 'Person',
@@ -164,6 +167,33 @@ export const CHANGELOG_META: PageMeta = {
   },
 }
 
+const PRIVACY_SUMMARY: Summary = {
+  es: `Qué datos usa ${SITE_NAME}, para qué, quién los recibe y cómo decidir sobre las cookies de Google Analytics.`,
+  en: `What data ${SITE_NAME} uses, why, who receives it and how to decide on Google Analytics cookies.`,
+}
+
+export const PRIVACY_META: PageMeta = {
+  title: `Privacidad y cookies | ${SITE_NAME}`,
+  description: PRIVACY_SUMMARY.es,
+  url: PRIVACY_URL,
+  image: OG_IMAGE,
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        name: 'Privacidad',
+        url: PRIVACY_URL,
+        inLanguage: 'es',
+        dateModified: PRIVACY_UPDATED,
+        description: inBothLanguages(PRIVACY_SUMMARY),
+        isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: HOME_URL },
+      },
+      breadcrumb('Privacidad', PRIVACY_URL),
+    ],
+  },
+}
+
 export const notFoundMeta: PageMeta = {
   title: `Página no encontrada | ${SITE_NAME}`,
   description: 'La página que busca no existe.',
@@ -179,6 +209,6 @@ const sitemapEntry = (url: string, lastmod?: string) =>
 export const sitemap = (songs: Song[]) =>
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[sitemapEntry(HOME_URL, lastUpdate), sitemapEntry(CHANGELOG_URL, lastUpdate), ...songs.map((song) => sitemapEntry(absoluteSongUrl(song)))].join('\n')}
+${[sitemapEntry(HOME_URL, lastUpdate), sitemapEntry(CHANGELOG_URL, lastUpdate), sitemapEntry(PRIVACY_URL, PRIVACY_UPDATED), ...songs.map((song) => sitemapEntry(absoluteSongUrl(song)))].join('\n')}
 </urlset>
 `

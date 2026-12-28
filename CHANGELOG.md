@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-28
+
+### Added
+
+- Consent for Google Analytics in the European Economic Area, the United Kingdom and Switzerland. A notice with two equal buttons asks once, and nothing from Google loads until the visitor accepts. The choice lasts 180 days and can be changed with one click in the footer. Everywhere else there is no notice.
+- A privacy page at `/privacidad/`, linked from the footer.
+
+### Changed
+
+- Google Tag Manager is loaded by `src/googleAnalytics.ts` instead of `index.html`. Its cookies last 180 days, and advertising storage is denied for every visitor.
+- Visitors who need to give consent and haven't lose the Google Analytics cookies that earlier versions set.
+
 ## [1.2.2] - 2026-12-28
 
 ### Added
@@ -107,7 +119,8 @@ First public release, by Adrián Steinsleger, developed with Claude Opus 5.5. Th
 
 - `Afiches`, `Gricel` and `Siempre se vuelve a Buenos Aires` are missing because their files are binary Sibelius files.
 
-[Unreleased]: https://github.com/steinsleger/tangos-a-la-parrilla/compare/v1.2.2...HEAD
+[Unreleased]: https://github.com/steinsleger/tangos-a-la-parrilla/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/steinsleger/tangos-a-la-parrilla/releases/tag/v1.3.0
 [1.2.2]: https://github.com/steinsleger/tangos-a-la-parrilla/releases/tag/v1.2.2
 [1.2.1]: https://github.com/steinsleger/tangos-a-la-parrilla/releases/tag/v1.2.1
 [1.2.0]: https://github.com/steinsleger/tangos-a-la-parrilla/releases/tag/v1.2.0

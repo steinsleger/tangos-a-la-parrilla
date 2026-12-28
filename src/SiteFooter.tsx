@@ -1,16 +1,17 @@
 import type { ReactNode } from 'react'
 import { UpdatesLink } from './Changelog.tsx'
+import { PRIVACY_PATH } from './route.ts'
 import { SCORES_SOURCE, SITE_NAME } from './seo.ts'
 
 const REPO_URL = 'https://github.com/steinsleger/tangos-a-la-parrilla'
-const CONTACT_EMAIL = 'asteins@gmail.com'
+export const CONTACT_EMAIL = 'asteins@gmail.com'
 
 const FEEDBACK_LINKS = [
   { label: 'Reportar un error o sugerir una mejora', href: `${REPO_URL}/issues/new?template=feedback.yml` },
   { label: 'Escribir por correo', href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(SITE_NAME)}` },
 ]
 
-function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+export function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a href={href} target="_blank" rel="noreferrer">
       {children}
@@ -18,7 +19,7 @@ function ExternalLink({ href, children }: { href: string; children: ReactNode })
   )
 }
 
-export function SiteFooter() {
+export function SiteFooter({ children }: { children?: ReactNode }) {
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
@@ -44,8 +45,9 @@ export function SiteFooter() {
         </p>
         <p>
           <ExternalLink href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">Licencia CC BY-NC 4.0</ExternalLink> ·{' '}
-          <ExternalLink href={REPO_URL}>Código fuente</ExternalLink>
+          <ExternalLink href={REPO_URL}>Código fuente</ExternalLink> · <a href={PRIVACY_PATH}>Privacidad</a>
         </p>
+        {children}
         <p>
           La carga inicial de partituras y letras proviene del proyecto{' '}
           <ExternalLink href={SCORES_SOURCE.url}>{SCORES_SOURCE.name}</ExternalLink>, de {SCORES_SOURCE.author}.

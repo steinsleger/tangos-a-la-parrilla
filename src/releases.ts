@@ -10,6 +10,14 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    version: '1.3.0',
+    date: '2026-12-28',
+    added: [
+      'Una página de privacidad, que explica qué datos usa el sitio, para qué y quién los recibe.',
+      'En los países donde la ley lo exige, el sitio pide permiso antes de usar cookies de Google Analytics. La elección se puede cambiar al pie de cualquier página.',
+    ],
+  },
+  {
     version: '1.2.2',
     date: '2026-12-28',
     changed: [

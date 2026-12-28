@@ -35,6 +35,8 @@ The index lives in `.codegraph/`, is local to each machine and is never committe
 - `src/lyrics.ts`: reads a prerendered page's lyrics from its structured data. Only the dev server, which renders from scratch, fetches them from `src/lyrics/`, where the build writes a JSON file per song that is never deployed.
 - `src/keys.ts`: key names and semitone maths. `src/route.ts`: hash URLs. `src/rememberedKeys.ts`: localStorage.
 - `src/SheetMusic.tsx`: OSMD wrapper. `src/KeySelect.tsx`: ARIA listbox. `src/ExportMenu.tsx`: ARIA menu for PDF and XML. `src/useDropdown.ts`: opening, closing and keyboard logic shared by both. `src/SiteFooter.tsx`: feedback links and credits.
+- `src/consent.ts`: whether to ask for consent, and the remembered choice. `src/useConsent.ts`: applies it. `src/Consent.tsx`: the notice and the footer line that changes the choice. `src/googleAnalytics.ts`: loads Google Tag Manager and clears its cookies. `src/PrivacyPage.tsx`: the `/privacidad/` page.
+- `public/consent/`: the two answers to `/consent-required.json`, which `vercel.json` picks by the visitor's country.
 - `src/musicXml.ts`: score URLs and the XML export, transposed in the browser to the selected key.
 - `.githooks/pre-commit`: syncs the CodeGraph index, if there is one, and runs the tests. Only a failing test blocks the commit.
 - `codegraph.json`: keeps `scores/` out of the CodeGraph index, which would otherwise be mostly MusicXML.
@@ -54,6 +56,10 @@ The index lives in `.codegraph/`, is local to each machine and is never committe
 - The first client render must match the prerendered HTML, so read the URL and localStorage in effects, never during render.
 - A URL with `?tono=` is canonicalized to the song's clean URL. Do not create pages per key.
 - Every page needs its own title and meta description. All visible text is in Spanish; English only appears in the structured data. Descriptions stay in metadata: never show them on the page, and never hide text from users to show it to search engines.
+- Google Tag Manager only loads from `src/googleAnalytics.ts`, never from `index.html`, because in the European Economic Area, the United Kingdom and Switzerland nothing from Google may load before the visitor accepts. Everyone else sees no notice.
+- When the country is unknown or the lookup fails, the site asks. The dev server has no lookup, so it always asks.
+- Rejecting must stay as easy as accepting: same button style, same number of clicks, and one click in the footer to change the choice.
+- A change in what is collected, by whom or for how long must also update `src/PrivacyPage.tsx`, `PRIVACY_UPDATED` in `src/seo.ts` and `SECURITY.md`.
 - PDF export is `window.print()`. `SheetMusic` paginates on `beforeprint` so no staff is split, and restores on `afterprint`. The PDF shows the title, the credits, the score with its note, if it has one, and, on a new page, the lyrics: no site header and no key label.
 - Every export keeps the selected key. XML in the original key is the file as it is; in any other key it is rewritten with the same `IntervalTransposeCalculator`, so its spelling matches the page.
 - The interface is in formal Spanish: address the user as `usted`, never as `vos` or `tú`.

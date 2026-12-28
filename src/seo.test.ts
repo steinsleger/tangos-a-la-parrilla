@@ -97,11 +97,12 @@ test('cannot close its script tag from the data', () => {
   assert.doesNotMatch(scriptJson({ name: '</script>' }), /<\/script>/)
 })
 
-test('lists the home page, the release notes and every song in the sitemap', () => {
+test('lists the home page, the release notes, the privacy page and every song in the sitemap', () => {
   const xml = sitemap([volver])
 
   assert.match(xml, /<loc>https:\/\/tangosalaparrilla\.com\.ar\/<\/loc><lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/)
   assert.match(xml, /<loc>https:\/\/tangosalaparrilla\.com\.ar\/novedades\/<\/loc><lastmod>/)
+  assert.match(xml, /<loc>https:\/\/tangosalaparrilla\.com\.ar\/privacidad\/<\/loc><lastmod>/)
   assert.match(xml, /<loc>https:\/\/tangosalaparrilla\.com\.ar\/partituras\/volver\/<\/loc><\/url>/)
 })
 
